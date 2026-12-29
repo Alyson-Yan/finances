@@ -89,7 +89,7 @@ class _MainShellState extends State<MainShell> {
             onOpenHistory: () => _selecionar(3),
           ),
           PendenciasPage(mesSelecionado: DateTime.now()),
-          const LancamentosPage(embedded: true),
+          const LancamentosPage(),
           const MaisPage(),
         ],
       ),
