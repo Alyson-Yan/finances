@@ -5,7 +5,6 @@ import '../models/financeiro_model.dart';
 import '../models/transacao.dart';
 import '../theme/app_theme.dart';
 import '../utils/formatadores.dart';
-import '../widgets/app_drawer.dart';
 import 'adicionar_transacao_page.dart';
 
 enum FiltroLancamentos { todos, abertos, pagos, ganhos, gastos, parcelados }
@@ -172,7 +171,6 @@ class _LancamentosPageState extends State<LancamentosPage> {
         .length;
 
     return Scaffold(
-      drawer: const AppDrawer(selectedItem: AppDrawerItem.lancamentos),
       appBar: AppBar(title: const Text('Lançamentos')),
       body: SafeArea(
         child: ListView(
@@ -209,15 +207,6 @@ class _LancamentosPageState extends State<LancamentosPage> {
               ...transacoes.map((t) => _buildTransacaoCard(model, t)),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const AdicionarTransacaoPage()),
-          );
-        },
-        child: const Icon(Icons.add),
       ),
     );
   }
