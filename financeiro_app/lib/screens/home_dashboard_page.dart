@@ -114,17 +114,36 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
             const SizedBox(height: 8),
             _buildMovimentacoes(model, recentes),
             if (categorias.isNotEmpty) ...[
-              const SizedBox(height: 18),
-              _buildTituloSecao(
-                'Onde você mais gastou',
-                acao: 'Relatório',
-                onTap: () => Navigator.pushNamed(
-                  context,
-                  AppRoutes.relatorioAnual,
+              const SizedBox(height: 12),
+              Theme(
+                data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+                  childrenPadding: EdgeInsets.zero,
+                  title: const Text(
+                    'Ver gastos por categoria',
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  trailing: const Icon(Icons.expand_more_rounded),
+                  children: [
+                    _buildCategorias(categorias),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () => Navigator.pushNamed(
+                          context,
+                          AppRoutes.relatorioAnual,
+                        ),
+                        child: const Text('Abrir relatório completo'),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 8),
-              _buildCategorias(categorias),
             ],
           ],
         ),
